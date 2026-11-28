@@ -1,0 +1,35 @@
+# Sonara on NAS systems
+
+Deployment files for running [Sonara](https://github.com/Open-Sonara/Sonara), the self-hosted music platform, on NAS systems and small servers.
+
+Sonara is several cooperating containers (gateway, web, api, worker, scheduler, PostgreSQL and Valkey), so every platform runs the same [`docker-compose.yml`](docker-compose.yml). Each folder holds that platform's `.env.example` (paths, user IDs) and step-by-step instructions.
+
+| Platform | Folder | How it runs |
+|----------|--------|-------------|
+| Unraid | [unraid](unraid) | Docker Compose Manager plugin |
+| Synology DSM 7.2+ | [synology](synology) | Container Manager project |
+| TrueNAS SCALE 24.10+ | [truenas](truenas) | Apps → Install via YAML (rendered from your `.env`) |
+| Portainer (any Docker host) | [portainer](portainer) | Stack from this repository |
+| Raspberry Pi and ARM boards | [raspberry-pi](raspberry-pi) | Docker Compose, tuned for small CPUs |
+
+The images are multi-architecture (`linux/amd64`, `linux/arm64`), so ARM NAS models and boards work the same way.
+
+> **Images.** The compose file pulls `ghcr.io/open-sonara/sonara-server`, `sonara-web` and `sonara-gateway`. They are published from Sonara's releases. Until the first release is published, `docker compose pull` fails; build the images locally instead ([INSTALLATION.md §7](https://github.com/Open-Sonara/Sonara-Docs/blob/main/INSTALLATION.md#7-building-images-locally-development--before-the-first-release)).
+
+## Common steps
+
+1. Pick a folder for Sonara's data (config, artwork, cache, backups, downloads) and note where your music is.
+2. Copy the platform's `.env.example`, set `SONARA_DB_PASSWORD` to a long random password, and adjust the paths and `PUID`/`PGID` (the user that owns Sonara's files).
+3. Start the stack as the platform's README says, then open `http://<host>:8080` and follow the setup wizard.
+
+Only the gateway publishes a port. For HTTPS, put Sonara behind your NAS's reverse proxy and set `SONARA_PUBLIC_URL` (see [INSTALLATION.md, reverse proxy](https://github.com/Open-Sonara/Sonara-Docs/blob/main/INSTALLATION.md#4-reverse-proxy)). All settings are described in [CONFIGURATION.md](https://github.com/Open-Sonara/Sonara-Docs/blob/main/CONFIGURATION.md).
+
+**Read-only collections:** to keep Sonara from ever writing to your music, mount it read-only (`${SONARA_MUSIC_PATH}:/data/music:ro`) and add a separate writable folder for a managed library, for example `- /path/to/sonara-library:/data/music/managed`.
+
+## Keeping this repository current
+
+The compose file is a copy of Sonara's own. `python scripts/sync_compose.py` refreshes it (`--check` fails when it is out of date; `--ref v1.0.0` pins a release). `python scripts/render.py <env file>` writes the compose file with your values filled in, for platforms that don't read `.env` files.
+
+## License
+
+MIT.
