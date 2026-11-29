@@ -14,7 +14,7 @@ Sonara is several cooperating containers (gateway, web, api, worker, scheduler, 
 
 The images are multi-architecture (`linux/amd64`, `linux/arm64`), so ARM NAS models and boards work the same way.
 
-> **Images.** The compose file pulls `ghcr.io/open-sonara/sonara-server`, `sonara-web` and `sonara-gateway`. They are published from [Sonara's releases](https://github.com/Open-Sonara/Sonara/releases), for amd64 and arm64. `SONARA_VERSION` picks the tag: a version such as `1.0.0` stays put until you change it, and `latest` follows releases. To build the images yourself, see [INSTALLATION.md §7](https://github.com/Open-Sonara/Sonara-Docs/blob/main/INSTALLATION.md#7-building-images-locally-development).
+> **Images.** The compose file pulls `ghcr.io/open-sonara/sonara-server`, `sonara-web` and `sonara-gateway`. They are published from [Sonara's releases](https://github.com/Open-Sonara/Sonara/releases), for amd64 and arm64. `SONARA_VERSION` picks the tag: a version such as `1.0.1` stays put until you change it, and `latest` follows releases. To build the images yourself, see [INSTALLATION.md §7](https://github.com/Open-Sonara/Sonara-Docs/blob/main/INSTALLATION.md#7-building-images-locally-development).
 
 ## Common steps
 
@@ -28,7 +28,7 @@ Only the gateway publishes a port. For HTTPS, put Sonara behind your NAS's rever
 
 ## Keeping this repository current
 
-The compose file is a copy of Sonara's own. `python scripts/sync_compose.py` refreshes it (`--check` fails when it is out of date; `--ref v1.0.0` pins a release). `python scripts/render.py <env file>` writes the compose file with your values filled in, for platforms that don't read `.env` files.
+The compose file is a copy of Sonara's own. `python scripts/sync_compose.py` refreshes it (`--check` fails when it is out of date; `--ref v1.0.1` pins a release). `python scripts/render.py <env file>` writes the compose file with your values filled in, for platforms that don't read `.env` files.
 
 ## License
 
