@@ -24,7 +24,7 @@ The images are multi-architecture (`linux/amd64`, `linux/arm64`), so ARM NAS mod
 
 Only the gateway publishes a port. For HTTPS, put Sonara behind your NAS's reverse proxy and set `SONARA_PUBLIC_URL` (see [INSTALLATION.md, reverse proxy](https://github.com/Open-Sonara/Sonara-Docs/blob/main/INSTALLATION.md#4-reverse-proxy)). All settings are described in [CONFIGURATION.md](https://github.com/Open-Sonara/Sonara-Docs/blob/main/CONFIGURATION.md).
 
-**Read-only collections:** to keep Sonara from ever writing to your music, mount it read-only (`${SONARA_MUSIC_PATH}:/data/music:ro`) and add a separate writable folder for a managed library, for example `- /path/to/sonara-library:/data/music/managed`.
+**Read-only collections and a folder for downloads:** to keep Sonara from ever writing to your music, mount it read-only (`${SONARA_MUSIC_PATH}:/data/music:ro`). Downloads and imports need a writable **managed** library of their own, and libraries can't be inside one another, so mount that folder *next to* `/data/music`, not inside it: add `- /path/to/sonara-library:/data/managed` to the `x-server` volumes and `SONARA_LIBRARY_BASES=/data/music,/data/managed` to the `.env`, then choose `/data/managed` in the setup wizard. Keep the host folder outside your music folder too, or the main library scans the downloads a second time. The host folder must be writable by `PUID`/`PGID`.
 
 ## Keeping this repository current
 
