@@ -21,6 +21,7 @@ There's no single-container Community Applications template, because Sonara need
 - **Port 8080 taken?** ("Bind for 0.0.0.0:8080 failed: port is already allocated") Set `SONARA_PORT` to a free port in the env file, for example `SONARA_PORT=8095`.
 - **Forgot your password?** `docker exec -it sonara-api-1 sonara reset-password YOUR_USERNAME`.
 - The database lives in the `postgres-data` Docker volume (inside `docker.img` or the Docker directory). Include it in your backups, or use Sonara's own backups ([BACKUPS.md](https://github.com/Open-Sonara/Sonara-Docs/blob/main/BACKUPS.md)), which land in `/mnt/user/appdata/sonara/data/backups`.
+- **Music on another NAS.** Mount the share with the *Unassigned Devices* plugin (*Main → Remote shares*: SMB or NFS, mounted at `/mnt/remotes/<name>`), then add `- /mnt/remotes/<name>:/data/nas-music:ro` under `x-server:` → `volumes:` and `/data/nas-music` to `SONARA_LIBRARY_BASES`. The same works for storage locations, with `SONARA_STORAGE_LOCAL_BASES` (see [Network shares](../README.md#network-shares-smbcifs-and-nfs)). Or let Docker mount the share itself with the compose file's `nas-music` and `nas-storage` examples.
 - Hardware video transcoding on Intel iGPUs: add `devices: [/dev/dri:/dev/dri]` to the `worker` service ([INSTALLATION.md](https://github.com/Open-Sonara/Sonara-Docs/blob/main/INSTALLATION.md#hardware-video-transcoding-optional)).
 
 **Updating:** *Compose pull*, then *Compose up*.

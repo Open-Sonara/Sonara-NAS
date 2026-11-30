@@ -15,6 +15,8 @@ TrueNAS installs Compose apps from YAML but doesn't read `.env` files, so render
 
 For a read-only music dataset, change the music volume in `sonara.yaml` to `/mnt/tank/media/music:/data/music:ro` before installing.
 
+**Music or storage on another server:** uncomment the compose file's `nas-music` or `nas-storage` volume (SMB/CIFS or NFS) and its mount before rendering, and set `NAS_SMB_USER`/`NAS_SMB_PASSWORD` and `SONARA_LIBRARY_BASES` or `SONARA_STORAGE_LOCAL_BASES` in `.env`. The rendered `sonara.yaml` then also holds the share's password. See [Network shares](../README.md#network-shares-smbcifs-and-nfs).
+
 On older TrueNAS SCALE releases (Dragonfish and earlier), use the Dockge or Portainer catalog app and follow the [Portainer](../portainer) steps.
 
 **Updating:** *Installed → sonara → Update* when TrueNAS offers newer images, or edit the YAML and set `SONARA_VERSION`.
