@@ -26,6 +26,8 @@ Only the gateway publishes a port. For HTTPS, put Sonara behind your NAS's rever
 
 **Read-only collections and a folder for downloads:** to keep Sonara from ever writing to your music, mount it read-only (`${SONARA_MUSIC_PATH}:/data/music:ro`). Downloads and imports need a writable **managed** library of their own, and libraries can't be inside one another, so mount that folder *next to* `/data/music`, not inside it: add `- /path/to/sonara-library:/data/managed` to the `x-server` volumes and `SONARA_LIBRARY_BASES=/data/music,/data/managed` to the `.env`, then choose `/data/managed` in the setup wizard. Keep the host folder outside your music folder too, or the main library scans the downloads a second time. The host folder must be writable by `PUID`/`PGID`.
 
+**Modules, themes and templates:** the compose file reads the official [Sonara registry](https://github.com/Open-Sonara/Sonara-Registry), so its signed modules, themes and templates show up in Settings → Modules, Settings → Themes and the template galleries, marked Official. Nothing is installed until an administrator chooses to. To turn the registry off, add `SONARA_REGISTRY_URL=` (empty) to the `.env`. For a registry of your own, set its address and `SONARA_REGISTRY_PUBLIC_KEY`. Sonara 1.1.0 lists the nine workflow templates as entries it couldn't read; 1.2.0 and newer can use them.
+
 ## Keeping this repository current
 
 The compose file is a copy of Sonara's own. `python scripts/sync_compose.py` refreshes it (`--check` fails when it is out of date; `--ref v1.0.1` pins a release). `python scripts/render.py <env file>` writes the compose file with your values filled in, for platforms that don't read `.env` files.
