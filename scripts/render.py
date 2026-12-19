@@ -3,8 +3,8 @@
 
     python scripts/render.py truenas/.env > truenas/sonara.yaml
 
-Supports the forms the compose file uses: ``${VAR}``, ``${VAR:-default}`` and ``${VAR:?message}`` (an error when
-VAR is empty). Only the standard library is needed.
+Supports the forms the compose file uses: ``${VAR}``, ``${VAR:-default}``, ``${VAR-default}`` (an empty VAR in the env file
+stays empty: that turns a registry off) and ``${VAR:?message}`` (an error when VAR is empty). Only the standard library is needed.
 """
 
 from __future__ import annotations
@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PATTERN = re.compile(r"\$\{([A-Z0-9_]+)(?:(:-|:\?)([^}]*))?\}")
+PATTERN = re.compile(r"\$\{([A-Z0-9_]+)(?:(:-|:\?|-)([^}]*))?\}")
 
 
 def read_env(path: Path) -> dict[str, str]:
@@ -39,6 +39,8 @@ def render(template: str, env: dict[str, str]) -> str:
         value = env.get(name, "")
         if value:
             return value
+        if op == "-":
+            return "" if name in env else arg
         if op == ":?":
             missing.append(f"{name}: {arg}")
             return ""
@@ -55,6 +57,8 @@ def main(argv: list[str]) -> int:
         print(__doc__, file=sys.stderr)
         return 2
     env = read_env(Path(argv[1]))
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")  # a Windows console may not know the file's characters
     sys.stdout.write(render((ROOT / "docker-compose.yml").read_text(encoding="utf-8"), env))
     return 0
 
